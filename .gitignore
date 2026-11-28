@@ -1,0 +1,22 @@
+# Salida de compilacion y binarios Java
+/bin/
+*.class
+*.jar
+*.war
+*.ear
+
+# Metadatos locales de Eclipse (se conservan .project y .classpath)
+.metadata/
+.recommenders/
+*.tmp
+*.bak
+*.swp
+
+# Partidas guardadas (persistencia binaria)
+*.dat
+*.ser
+partidas/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
