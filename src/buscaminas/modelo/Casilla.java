@@ -40,15 +40,38 @@ public abstract class Casilla implements Marcable, Serializable {
 
 	@Override
 	public void alternarMarca() {
-		throw new UnsupportedOperationException("Pendiente de implementacion");
+		if (!descubierta) {
+			marcada = !marcada;
+		}
 	}
 
 	public void descubrir() throws CasillaYaDescubiertaException, CasillaMarcadaException {
-		throw new UnsupportedOperationException("Pendiente de implementacion");
+		if (descubierta) {
+			throw new CasillaYaDescubiertaException(
+					"La casilla " + formatearCoordenada() + " ya fue descubierta.");
+		}
+		if (marcada) {
+			throw new CasillaMarcadaException(
+					"La casilla " + formatearCoordenada() + " esta marcada. Desmarcala primero.");
+		}
+		descubierta = true;
 	}
 
 	public char obtenerSimbolo(boolean revelarTodo) {
-		throw new UnsupportedOperationException("Pendiente de implementacion");
+		if (descubierta) {
+			return obtenerSimboloDescubierto();
+		}
+		if (revelarTodo && esMina()) {
+			return obtenerSimboloDescubierto();
+		}
+		if (marcada) {
+			return 'M';
+		}
+		return '.';
+	}
+
+	private String formatearCoordenada() {
+		return String.valueOf((char) ('A' + fila)) + (columna + 1);
 	}
 
 	public abstract boolean esMina();

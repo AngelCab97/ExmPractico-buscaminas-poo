@@ -12,24 +12,32 @@ public class CasillaSegura extends Casilla {
 	}
 
 	public int getMinasAlrededor() {
-		throw new UnsupportedOperationException("Pendiente de implementacion");
+		return minasAlrededor;
 	}
 
 	public void setMinasAlrededor(int minasAlrededor) {
-		throw new UnsupportedOperationException("Pendiente de implementacion");
+		if (minasAlrededor < 0 || minasAlrededor > 8) {
+			throw new IllegalArgumentException("Las minas adyacentes deben estar entre 0 y 8.");
+		}
+		this.minasAlrededor = minasAlrededor;
 	}
 
 	public void incrementarMinasAlrededor() {
-		throw new UnsupportedOperationException("Pendiente de implementacion");
+		if (minasAlrededor < 8) {
+			minasAlrededor++;
+		}
 	}
 
 	@Override
 	public boolean esMina() {
-		throw new UnsupportedOperationException("Pendiente de implementacion");
+		return false;
 	}
 
 	@Override
 	protected char obtenerSimboloDescubierto() {
-		throw new UnsupportedOperationException("Pendiente de implementacion");
+		if (minasAlrededor == 0) {
+			return 'V';
+		}
+		return (char) ('0' + minasAlrededor);
 	}
 }

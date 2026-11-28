@@ -70,7 +70,8 @@ class TableroTest {
 		assertTrue(tablero.getCasilla(1, 1).estaDescubierta());
 		assertTrue(tablero.getCasilla(2, 2).estaDescubierta());
 		assertEquals('V', tablero.getCasilla(0, 0).obtenerSimbolo(false));
-		assertEquals('3', tablero.getCasilla(2, 2).obtenerSimbolo(false));
+		assertEquals('3', tablero.getCasilla(2, 1).obtenerSimbolo(false));
+		assertEquals('5', tablero.getCasilla(2, 2).obtenerSimbolo(false));
 		assertFalse(tablero.getCasilla(0, 4).estaDescubierta());
 	}
 

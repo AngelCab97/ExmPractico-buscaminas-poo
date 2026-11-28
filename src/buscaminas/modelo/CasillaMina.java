@@ -10,11 +10,11 @@ public class CasillaMina extends Casilla {
 
 	@Override
 	public boolean esMina() {
-		throw new UnsupportedOperationException("Pendiente de implementacion");
+		return true;
 	}
 
 	@Override
 	protected char obtenerSimboloDescubierto() {
-		throw new UnsupportedOperationException("Pendiente de implementacion");
+		return 'X';
 	}
 }
