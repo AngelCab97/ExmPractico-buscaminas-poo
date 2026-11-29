@@ -2,6 +2,8 @@ package buscaminas.modelo;
 
 import java.io.Serializable;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Queue;
 import java.util.Random;
 import java.util.function.Predicate;
@@ -88,6 +90,16 @@ public class Tablero implements Serializable {
 
 	private int contarMinasVecinas(int fila, int columna) {
 		int minas = 0;
+		for (Casilla vecina : obtenerVecinas(fila, columna)) {
+			if (vecina.esMina()) {
+				minas++;
+			}
+		}
+		return minas;
+	}
+
+	private List<Casilla> obtenerVecinas(int fila, int columna) {
+		List<Casilla> vecinas = new ArrayList<>(8);
 		for (int df = -1; df <= 1; df++) {
 			for (int dc = -1; dc <= 1; dc++) {
 				if (df == 0 && dc == 0) {
@@ -95,12 +107,12 @@ public class Tablero implements Serializable {
 				}
 				int nf = fila + df;
 				int nc = columna + dc;
-				if (estaDentro(nf, nc) && casillas[nf][nc].esMina()) {
-					minas++;
+				if (estaDentro(nf, nc)) {
+					vecinas.add(casillas[nf][nc]);
 				}
 			}
 		}
-		return minas;
+		return vecinas;
 	}
 
 	private boolean estaDentro(int fila, int columna) {
@@ -139,28 +151,17 @@ public class Tablero implements Serializable {
 
 		while (!cola.isEmpty()) {
 			int[] actual = cola.poll();
-			for (int df = -1; df <= 1; df++) {
-				for (int dc = -1; dc <= 1; dc++) {
-					if (df == 0 && dc == 0) {
-						continue;
-					}
-					int nf = actual[0] + df;
-					int nc = actual[1] + dc;
-					if (!estaDentro(nf, nc)) {
-						continue;
-					}
-					Casilla vecina = casillas[nf][nc];
-					if (vecina.esMina() || vecina.estaDescubierta() || vecina.estaMarcada()) {
-						continue;
-					}
-					try {
-						vecina.descubrir();
-					} catch (CasillaYaDescubiertaException | CasillaMarcadaException e) {
-						continue;
-					}
-					if (((CasillaSegura) vecina).getMinasAlrededor() == 0) {
-						cola.add(new int[] { nf, nc });
-					}
+			for (Casilla vecina : obtenerVecinas(actual[0], actual[1])) {
+				if (vecina.esMina() || vecina.estaDescubierta() || vecina.estaMarcada()) {
+					continue;
+				}
+				try {
+					vecina.descubrir();
+				} catch (CasillaYaDescubiertaException | CasillaMarcadaException e) {
+					continue;
+				}
+				if (((CasillaSegura) vecina).getMinasAlrededor() == 0) {
+					cola.add(new int[] { vecina.getFila(), vecina.getColumna() });
 				}
 			}
 		}
