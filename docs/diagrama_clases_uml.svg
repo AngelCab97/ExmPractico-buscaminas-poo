@@ -1,0 +1,357 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1754" width="1240" height="1754" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-open" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <path d="M1,1 L11,6 L1,11" fill="none" stroke="#334155" stroke-width="1.8"/>
+    </marker>
+    <marker id="arrow-inherit" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto">
+      <polygon points="1,1 13,7 1,13" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+    </marker>
+    <marker id="diamond-comp" markerWidth="16" markerHeight="12" refX="1" refY="6" orient="auto">
+      <polygon points="1,6 8,1 15,6 8,11" fill="#1e293b" stroke="#1e293b" stroke-width="1.2"/>
+    </marker>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="1240" height="1754" fill="#f8fafc"/>
+
+  <!-- Encabezado A4 Vertical -->
+  <rect x="30" y="18" width="1180" height="52" rx="8" fill="#0b2249"/>
+  <text x="620" y="51" text-anchor="middle" fill="#ffffff" font-size="21" font-weight="700">
+    Diagrama de Clases UML — Buscaminas en Consola (Java 21 · Arquitectura MVC)
+  </text>
+
+  <!-- ==================== BANDA 1: APP, CONTROLADOR Y VISTA ==================== -->
+
+  <!-- Main -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="105" width="250" height="96" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+    <rect x="30" y="105" width="250" height="42" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+    <rect x="30" y="138" width="250" height="9" fill="#ccfbf1"/>
+    <text x="155" y="122" text-anchor="middle" fill="#115e59" font-size="11" font-style="italic">&lt;&lt;buscaminas.app&gt;&gt;</text>
+    <text x="155" y="140" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">Main</text>
+    <line x1="30" y1="147" x2="280" y2="147" stroke="#0f766e" stroke-width="1.2"/>
+    <line x1="30" y1="163" x2="280" y2="163" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="42" y="185" fill="#1e293b" font-size="12" font-family="Consolas, monospace" text-decoration="underline">+ main(args: String[]): void</text>
+  </g>
+
+  <!-- ControladorJuego -->
+  <g filter="url(#shadow)">
+    <rect x="330" y="95" width="455" height="260" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="330" y="95" width="455" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="330" y="128" width="455" height="9" fill="#dbeafe"/>
+    <text x="557" y="112" text-anchor="middle" fill="#1e40af" font-size="11" font-style="italic">&lt;&lt;buscaminas.controlador&gt;&gt;</text>
+    <text x="557" y="130" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">ControladorJuego</text>
+    <line x1="330" y1="137" x2="785" y2="137" stroke="#1d4ed8" stroke-width="1.2"/>
+    <text x="342" y="155" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- vista: VistaConsola</text>
+    <text x="342" y="172" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- gestorPersistencia: IGestorPersistencia&lt;EstadoPartida&gt;</text>
+    <text x="342" y="189" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- rutaGuardado: String</text>
+    <line x1="330" y1="199" x2="785" y2="199" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="342" y="217" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ ControladorJuego()</text>
+    <text x="342" y="233" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ ControladorJuego(vista, gestor, rutaGuardado)</text>
+    <text x="342" y="249" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ iniciar(): void</text>
+    <text x="342" y="265" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- iniciarNuevaPartida(): void</text>
+    <text x="342" y="281" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- cargarPartidaGuardada(): void</text>
+    <text x="342" y="297" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- jugarPartida(estado: EstadoPartida): void</text>
+    <text x="342" y="313" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- ejecutarDescubrir(j: Jugador, t: Tablero): void</text>
+    <text x="342" y="329" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- ejecutarMarcar(t: Tablero): void</text>
+    <text x="342" y="345" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- guardarPartida(estado: EstadoPartida): void</text>
+  </g>
+
+  <!-- VistaConsola -->
+  <g filter="url(#shadow)">
+    <rect x="835" y="95" width="375" height="260" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="835" y="95" width="375" height="42" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="835" y="128" width="375" height="9" fill="#ede9fe"/>
+    <text x="1022" y="112" text-anchor="middle" fill="#5b21b6" font-size="11" font-style="italic">&lt;&lt;buscaminas.vista&gt;&gt;</text>
+    <text x="1022" y="130" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">VistaConsola</text>
+    <line x1="835" y1="137" x2="1210" y2="137" stroke="#7c3aed" stroke-width="1.2"/>
+    <text x="847" y="155" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- scanner: Scanner</text>
+    <text x="847" y="172" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- salida: PrintStream</text>
+    <line x1="835" y1="182" x2="1210" y2="182" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="847" y="200" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ VistaConsola()</text>
+    <text x="847" y="216" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ VistaConsola(scanner, salida)</text>
+    <text x="847" y="232" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ mostrarBienvenida(): void</text>
+    <text x="847" y="248" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ mostrarMenuPrincipal(): void</text>
+    <text x="847" y="264" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ mostrarMenuAcciones(): void</text>
+    <text x="847" y="280" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ mostrarEstadoJuego(j: Jugador, t: Tablero): void</text>
+    <text x="847" y="296" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ mostrarTablero(t: Tablero, revelar: boolean): void</text>
+    <text x="847" y="312" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ mostrarResultadoFinal(j: Jugador, win: boolean)</text>
+    <text x="847" y="328" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ leerOpcionNumerica(msg: String): int</text>
+    <text x="847" y="344" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ leerTexto(msg): String / mostrarError(msg)</text>
+  </g>
+
+  <!-- ==================== BANDA 2: ESTADO Y PERSISTENCIA ==================== -->
+
+  <!-- EstadoPartida -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="420" width="340" height="144" rx="6" fill="#ffffff" stroke="#047857" stroke-width="2"/>
+    <rect x="30" y="420" width="340" height="42" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+    <rect x="30" y="453" width="340" height="9" fill="#d1fae5"/>
+    <text x="200" y="437" text-anchor="middle" fill="#065f46" font-size="11" font-style="italic">&lt;&lt;buscaminas.modelo&gt;&gt; Serializable</text>
+    <text x="200" y="455" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">EstadoPartida</text>
+    <line x1="30" y1="462" x2="370" y2="462" stroke="#047857" stroke-width="1.2"/>
+    <text x="42" y="480" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- jugador: Jugador</text>
+    <text x="42" y="497" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- tablero: Tablero</text>
+    <line x1="30" y1="507" x2="370" y2="507" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="42" y="525" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ EstadoPartida(jugador, tablero)</text>
+    <text x="42" y="541" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ getJugador(): Jugador</text>
+    <text x="42" y="556" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ getTablero(): Tablero</text>
+  </g>
+
+  <!-- IGestorPersistencia -->
+  <g filter="url(#shadow)">
+    <rect x="445" y="420" width="340" height="116" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+    <rect x="445" y="420" width="340" height="44" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <rect x="445" y="455" width="340" height="9" fill="#fef3c7"/>
+    <text x="615" y="437" text-anchor="middle" fill="#92400e" font-size="11" font-style="italic">&lt;&lt;interface&gt;&gt; buscaminas.persistencia</text>
+    <text x="615" y="456" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="700">IGestorPersistencia&lt;T&gt;</text>
+    <line x1="445" y1="464" x2="785" y2="464" stroke="#b45309" stroke-width="1.2"/>
+    <line x1="445" y1="480" x2="785" y2="480" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="457" y="500" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ guardar(estado: T, ruta: String): void</text>
+    <text x="457" y="520" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ cargar(ruta: String): T</text>
+  </g>
+
+  <!-- GestorArchivos -->
+  <g filter="url(#shadow)">
+    <rect x="835" y="415" width="375" height="130" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+    <rect x="835" y="415" width="375" height="42" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <rect x="835" y="448" width="375" height="9" fill="#fef3c7"/>
+    <text x="1022" y="432" text-anchor="middle" fill="#92400e" font-size="11" font-style="italic">&lt;&lt;buscaminas.persistencia&gt;&gt;</text>
+    <text x="1022" y="450" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">GestorArchivos</text>
+    <line x1="835" y1="457" x2="1210" y2="457" stroke="#b45309" stroke-width="1.2"/>
+    <text x="847" y="476" fill="#1e293b" font-size="12" font-family="Consolas, monospace" text-decoration="underline">+ RUTA_POR_DEFECTO: String</text>
+    <line x1="835" y1="486" x2="1210" y2="486" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="847" y="504" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ guardar(EstadoPartida, String): void</text>
+    <text x="847" y="521" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ cargar(String): EstadoPartida</text>
+    <text x="847" y="538" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ existePartidaGuardada(String): boolean</text>
+  </g>
+
+  <!-- ==================== BANDA 3: MODELO CENTRAL ==================== -->
+
+  <!-- Jugador -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="625" width="340" height="192" rx="6" fill="#ffffff" stroke="#047857" stroke-width="2"/>
+    <rect x="30" y="625" width="340" height="42" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+    <rect x="30" y="658" width="340" height="9" fill="#d1fae5"/>
+    <text x="200" y="642" text-anchor="middle" fill="#065f46" font-size="11" font-style="italic">&lt;&lt;buscaminas.modelo&gt;&gt; Serializable</text>
+    <text x="200" y="660" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">Jugador</text>
+    <line x1="30" y1="667" x2="370" y2="667" stroke="#047857" stroke-width="1.2"/>
+    <text x="42" y="685" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- nombre: String</text>
+    <text x="42" y="702" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- movimientos: int</text>
+    <line x1="30" y1="712" x2="370" y2="712" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="42" y="730" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ Jugador(nombre: String)</text>
+    <text x="42" y="746" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ getNombre(): String</text>
+    <text x="42" y="762" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ setNombre(nombre: String): void</text>
+    <text x="42" y="778" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ getMovimientos(): int</text>
+    <text x="42" y="794" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ incrementarMovimientos(): void</text>
+    <text x="42" y="810" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ reiniciarMovimientos(): void</text>
+  </g>
+
+  <!-- Tablero -->
+  <g filter="url(#shadow)">
+    <rect x="445" y="625" width="445" height="328" rx="6" fill="#ffffff" stroke="#047857" stroke-width="2"/>
+    <rect x="445" y="625" width="445" height="42" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+    <rect x="445" y="658" width="445" height="9" fill="#d1fae5"/>
+    <text x="667" y="642" text-anchor="middle" fill="#065f46" font-size="11" font-style="italic">&lt;&lt;buscaminas.modelo&gt;&gt; Serializable</text>
+    <text x="667" y="660" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">Tablero</text>
+    <line x1="445" y1="667" x2="890" y2="667" stroke="#047857" stroke-width="1.2"/>
+    <text x="457" y="685" fill="#1e293b" font-size="12" font-family="Consolas, monospace" text-decoration="underline">+ FILAS: int = 10</text>
+    <text x="457" y="701" fill="#1e293b" font-size="12" font-family="Consolas, monospace" text-decoration="underline">+ COLUMNAS: int = 10</text>
+    <text x="457" y="717" fill="#1e293b" font-size="12" font-family="Consolas, monospace" text-decoration="underline">+ TOTAL_MINAS: int = 10</text>
+    <text x="457" y="733" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- casillas: Casilla[][]</text>
+    <text x="457" y="749" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- juegoTerminado: boolean</text>
+    <text x="457" y="765" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- victoria: boolean</text>
+    <line x1="445" y1="775" x2="890" y2="775" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="457" y="793" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ Tablero() / Tablero(Random) / Tablero(boolean[][])</text>
+    <text x="457" y="809" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ getCasilla(fila: int, col: int): Casilla</text>
+    <text x="457" y="825" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ descubrirCasilla(fila: int, col: int): boolean</text>
+    <text x="457" y="841" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ alternarMarca(fila: int, col: int): void</text>
+    <text x="457" y="857" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ esJuegoTerminado(): boolean / esVictoria(): boolean</text>
+    <text x="457" y="873" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ contarMinas(): int / contarMarcadas(): int</text>
+    <text x="457" y="889" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ contarCasillasSegurasRestantes(): int</text>
+    <text x="457" y="905" fill="#1e293b" font-size="12" font-family="Consolas, monospace" text-decoration="underline">+ parsearCoordenada(entrada: String): int[]</text>
+    <text x="457" y="921" fill="#475569" font-size="11.5" font-family="Consolas, monospace">- obtenerVecinas(fila: int, col: int): List&lt;Casilla&gt;</text>
+    <text x="457" y="937" fill="#475569" font-size="11.5" font-family="Consolas, monospace">- revelarVecinosEnCascada(fila: int, col: int): void</text>
+  </g>
+
+  <!-- Marcable -->
+  <g filter="url(#shadow)">
+    <rect x="930" y="625" width="280" height="116" rx="6" fill="#ffffff" stroke="#047857" stroke-width="2"/>
+    <rect x="930" y="625" width="280" height="44" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+    <rect x="930" y="660" width="280" height="9" fill="#d1fae5"/>
+    <text x="1070" y="642" text-anchor="middle" fill="#065f46" font-size="11" font-style="italic">&lt;&lt;interface&gt;&gt; buscaminas.modelo</text>
+    <text x="1070" y="661" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">Marcable</text>
+    <line x1="930" y1="669" x2="1210" y2="669" stroke="#047857" stroke-width="1.2"/>
+    <line x1="930" y1="685" x2="1210" y2="685" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="942" y="705" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ alternarMarca(): void</text>
+    <text x="942" y="725" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ estaMarcada(): boolean</text>
+  </g>
+
+  <!-- ==================== BANDA 4: CASILLA Y SUBCLASES + EXCEPCIONES ==================== -->
+
+  <!-- Casilla (abstract) -->
+  <g filter="url(#shadow)">
+    <rect x="490" y="1015" width="355" height="272" rx="6" fill="#ffffff" stroke="#047857" stroke-width="2"/>
+    <rect x="490" y="1015" width="355" height="44" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+    <rect x="490" y="1050" width="355" height="9" fill="#d1fae5"/>
+    <text x="667" y="1032" text-anchor="middle" fill="#065f46" font-size="11" font-style="italic">&lt;&lt;abstract&gt;&gt; Serializable</text>
+    <text x="667" y="1051" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700" font-style="italic">Casilla</text>
+    <line x1="490" y1="1059" x2="845" y2="1059" stroke="#047857" stroke-width="1.2"/>
+    <text x="502" y="1077" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- fila: int</text>
+    <text x="502" y="1093" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- columna: int</text>
+    <text x="502" y="1109" fill="#1e293b" font-size="12" font-family="Consolas, monospace"># descubierta: boolean</text>
+    <text x="502" y="1125" fill="#1e293b" font-size="12" font-family="Consolas, monospace"># marcada: boolean</text>
+    <line x1="490" y1="1135" x2="845" y2="1135" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="502" y="1153" fill="#1e293b" font-size="12" font-family="Consolas, monospace"># Casilla(fila: int, col: int)</text>
+    <text x="502" y="1169" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ getFila(): int / getColumna(): int</text>
+    <text x="502" y="1185" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ estaDescubierta(): boolean</text>
+    <text x="502" y="1201" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ estaMarcada(): boolean</text>
+    <text x="502" y="1217" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ alternarMarca(): void</text>
+    <text x="502" y="1233" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ descubrir(): void</text>
+    <text x="502" y="1249" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ obtenerSimbolo(revelarTodo: boolean): char</text>
+    <text x="502" y="1265" fill="#1e293b" font-size="12" font-family="Consolas, monospace" font-style="italic">+ esMina(): boolean</text>
+    <text x="502" y="1281" fill="#1e293b" font-size="12" font-family="Consolas, monospace" font-style="italic"># obtenerSimboloDescubierto(): char</text>
+  </g>
+
+  <!-- CasillaMina -->
+  <g filter="url(#shadow)">
+    <rect x="445" y="1350" width="295" height="126" rx="6" fill="#ffffff" stroke="#047857" stroke-width="2"/>
+    <rect x="445" y="1350" width="295" height="36" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+    <rect x="445" y="1377" width="295" height="9" fill="#d1fae5"/>
+    <text x="592" y="1374" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">CasillaMina</text>
+    <line x1="445" y1="1386" x2="740" y2="1386" stroke="#047857" stroke-width="1.2"/>
+    <line x1="445" y1="1402" x2="740" y2="1402" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="457" y="1422" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ CasillaMina(fila: int, col: int)</text>
+    <text x="457" y="1440" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ esMina(): boolean</text>
+    <text x="457" y="1458" fill="#1e293b" font-size="12" font-family="Consolas, monospace"># obtenerSimboloDescubierto(): char</text>
+  </g>
+
+  <!-- CasillaSegura -->
+  <g filter="url(#shadow)">
+    <rect x="775" y="1350" width="355" height="170" rx="6" fill="#ffffff" stroke="#047857" stroke-width="2"/>
+    <rect x="775" y="1350" width="355" height="36" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+    <rect x="775" y="1377" width="355" height="9" fill="#d1fae5"/>
+    <text x="952" y="1374" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">CasillaSegura</text>
+    <line x1="775" y1="1386" x2="1130" y2="1386" stroke="#047857" stroke-width="1.2"/>
+    <text x="787" y="1404" fill="#1e293b" font-size="12" font-family="Consolas, monospace">- minasAlrededor: int</text>
+    <line x1="775" y1="1414" x2="1130" y2="1414" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="787" y="1432" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ CasillaSegura(fila: int, col: int)</text>
+    <text x="787" y="1448" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ getMinasAlrededor(): int</text>
+    <text x="787" y="1464" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ setMinasAlrededor(minas: int): void</text>
+    <text x="787" y="1480" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ incrementarMinasAlrededor(): void</text>
+    <text x="787" y="1496" fill="#1e293b" font-size="12" font-family="Consolas, monospace">+ esMina(): boolean</text>
+    <text x="787" y="1512" fill="#1e293b" font-size="12" font-family="Consolas, monospace"># obtenerSimboloDescubierto(): char</text>
+  </g>
+
+  <!-- Paquete Excepciones (columna izquierda vertical) -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="885" width="352" height="445" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.8" stroke-dasharray="6,3"/>
+    <rect x="30" y="885" width="230" height="28" rx="6" fill="#be123c"/>
+    <text x="145" y="904" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">buscaminas.excepciones</text>
+
+    <rect x="46" y="930" width="320" height="82" rx="5" fill="#ffffff" stroke="#be123c" stroke-width="1.6"/>
+    <text x="206" y="950" text-anchor="middle" fill="#881337" font-size="11" font-style="italic">&lt;&lt;exception&gt;&gt; extends Exception</text>
+    <text x="206" y="970" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700">CasillaYaDescubiertaException</text>
+    <line x1="46" y1="980" x2="366" y2="980" stroke="#fecdd3" stroke-width="1"/>
+    <text x="56" y="1000" fill="#1e293b" font-size="10.8" font-family="Consolas, monospace">+ CasillaYaDescubiertaException(String[, Throwable])</text>
+
+    <rect x="46" y="1028" width="320" height="82" rx="5" fill="#ffffff" stroke="#be123c" stroke-width="1.6"/>
+    <text x="206" y="1048" text-anchor="middle" fill="#881337" font-size="11" font-style="italic">&lt;&lt;exception&gt;&gt; extends Exception</text>
+    <text x="206" y="1068" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700">CasillaMarcadaException</text>
+    <line x1="46" y1="1078" x2="366" y2="1078" stroke="#fecdd3" stroke-width="1"/>
+    <text x="56" y="1098" fill="#1e293b" font-size="10.8" font-family="Consolas, monospace">+ CasillaMarcadaException(String[, Throwable])</text>
+
+    <rect x="46" y="1126" width="320" height="82" rx="5" fill="#ffffff" stroke="#be123c" stroke-width="1.6"/>
+    <text x="206" y="1146" text-anchor="middle" fill="#881337" font-size="11" font-style="italic">&lt;&lt;exception&gt;&gt; extends Exception</text>
+    <text x="206" y="1166" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700">CoordenadaInvalidaException</text>
+    <line x1="46" y1="1176" x2="366" y2="1176" stroke="#fecdd3" stroke-width="1"/>
+    <text x="56" y="1196" fill="#1e293b" font-size="10.8" font-family="Consolas, monospace">+ CoordenadaInvalidaException(String[, Throwable])</text>
+
+    <rect x="46" y="1224" width="320" height="82" rx="5" fill="#ffffff" stroke="#be123c" stroke-width="1.6"/>
+    <text x="206" y="1244" text-anchor="middle" fill="#881337" font-size="11" font-style="italic">&lt;&lt;exception&gt;&gt; extends Exception</text>
+    <text x="206" y="1264" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700">PersistenciaException</text>
+    <line x1="46" y1="1274" x2="366" y2="1274" stroke="#fecdd3" stroke-width="1"/>
+    <text x="56" y="1294" fill="#1e293b" font-size="10.8" font-family="Consolas, monospace">+ PersistenciaException(String[, Throwable])</text>
+  </g>
+
+  <!-- ==================== LEYENDA INFERIOR A4 ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="1565" width="1180" height="162" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="52" y="1593" fill="#0b2249" font-size="15" font-weight="700">Leyenda de Relaciones UML y Visibilidad</text>
+    <line x1="52" y1="1605" x2="1188" y2="1605" stroke="#e2e8f0" stroke-width="1.2"/>
+
+    <line x1="55" y1="1633" x2="125" y2="1633" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-inherit)"/>
+    <text x="138" y="1638" fill="#334155" font-size="13">Herencia (extends)</text>
+
+    <line x1="335" y1="1633" x2="405" y2="1633" stroke="#1e293b" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-inherit)"/>
+    <text x="418" y="1638" fill="#334155" font-size="13">Implementación (implements)</text>
+
+    <line x1="650" y1="1633" x2="720" y2="1633" stroke="#1e293b" stroke-width="2" marker-start="url(#diamond-comp)" marker-end="url(#arrow-open)"/>
+    <text x="733" y="1638" fill="#334155" font-size="13">Composición (10×10)</text>
+
+    <line x1="935" y1="1633" x2="1005" y2="1633" stroke="#334155" stroke-width="2" marker-end="url(#arrow-open)"/>
+    <text x="1018" y="1638" fill="#334155" font-size="13">Asociación</text>
+
+    <line x1="55" y1="1668" x2="125" y2="1668" stroke="#334155" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+    <text x="138" y="1673" fill="#334155" font-size="13">Dependencia (&lt;&lt;use&gt;&gt; / &lt;&lt;throws&gt;&gt;)</text>
+
+    <text x="480" y="1673" fill="#1e293b" font-size="12.5" font-family="Consolas, monospace">Visibilidad:  + public   - private   # protected</text>
+
+    <text x="55" y="1707" fill="#475569" font-size="12.5">
+      Colores por paquete MVC:   Azul = Controlador   |   Morado = Vista   |   Verde = Modelo   |   Ámbar = Persistencia   |   Rojo = Excepciones   |   Turquesa = App
+    </text>
+  </g>
+
+  <!-- ==================== CONECTORES UML ==================== -->
+
+  <!-- Main ..> ControladorJuego -->
+  <line x1="280" y1="153" x2="328" y2="153" stroke="#334155" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+
+  <!-- ControladorJuego -> VistaConsola -->
+  <line x1="785" y1="225" x2="833" y2="225" stroke="#334155" stroke-width="2" marker-end="url(#arrow-open)"/>
+  <text x="809" y="216" text-anchor="middle" fill="#334155" font-size="12">1</text>
+
+  <!-- ControladorJuego -> IGestorPersistencia -->
+  <line x1="615" y1="355" x2="615" y2="418" stroke="#334155" stroke-width="2" marker-end="url(#arrow-open)"/>
+  <text x="626" y="392" fill="#334155" font-size="11.5">1</text>
+
+  <!-- GestorArchivos ..|> IGestorPersistencia -->
+  <line x1="835" y1="478" x2="787" y2="478" stroke="#1e293b" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-inherit)"/>
+
+  <!-- ControladorJuego ..> EstadoPartida -->
+  <polyline points="385,355 385,388 200,388 200,418" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+
+  <!-- ControladorJuego ..> Tablero -->
+  <polyline points="415,355 415,590 540,590 540,623" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+
+  <!-- VistaConsola ..> Tablero -->
+  <polyline points="865,355 865,388 808,388 808,623" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+
+  <!-- EstadoPartida -> Jugador -->
+  <line x1="200" y1="564" x2="200" y2="623" stroke="#334155" stroke-width="2" marker-end="url(#arrow-open)"/>
+  <text x="212" y="598" fill="#334155" font-size="12">1</text>
+
+  <!-- EstadoPartida -> Tablero -->
+  <polyline points="370,492 396,492 396,690 443,690" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow-open)"/>
+  <text x="408" y="681" fill="#334155" font-size="12">1</text>
+
+  <!-- Tablero ◆-> Casilla (vertical directo) -->
+  <line x1="667" y1="953" x2="667" y2="1013" stroke="#1e293b" stroke-width="2" marker-start="url(#diamond-comp)" marker-end="url(#arrow-open)"/>
+  <text x="680" y="990" fill="#1e293b" font-size="12" font-weight="700">10×10</text>
+
+  <!-- Casilla ..|> Marcable -->
+  <polyline points="845,1075 1070,1075 1070,743" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-inherit)"/>
+
+  <!-- Herencia CasillaMina y CasillaSegura hacia Casilla -->
+  <polyline points="592,1350 592,1318 667,1318 667,1289" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-inherit)"/>
+  <polyline points="952,1350 952,1318 667,1318" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Tablero ..> Excepciones -->
+  <line x1="445" y1="912" x2="384" y2="912" stroke="#be123c" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+  <text x="414" y="902" text-anchor="middle" fill="#be123c" font-size="10.5">&lt;&lt;throws&gt;&gt;</text>
+
+  <!-- GestorArchivos ..> PersistenciaException -->
+  <polyline points="1210,480 1225,480 1225,1542 206,1542 206,1332" fill="none" stroke="#be123c" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+</svg>
